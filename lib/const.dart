@@ -1,7 +1,7 @@
 import 'package:flutter/animation.dart';
 
 class VariableAPK {
-  static String url = "http://103.144.77.212/pdrd_admin/public/";
+  static String url = "http://103.144.77.211/pdrd_admin/public/";
   static String url2 = "https://pendapatansoppeng.online/pdrd_admin/public/";
 
   static Color backgroundColor = const Color(0xFFF6F6F4);

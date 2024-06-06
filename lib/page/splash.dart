@@ -28,7 +28,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
   _cekkoneksi() async {
     if (await ConnectivityWrapper.instance.isConnected) {
-      final response = await http.get(Uri.parse("${VariableAPK.url}koneksi"),
+      final response = await http.get(Uri.parse("${VariableAPK.url2}koneksi"),
           headers: {"Accept": "application/json"});
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);

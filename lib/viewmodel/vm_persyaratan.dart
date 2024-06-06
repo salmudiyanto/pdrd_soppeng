@@ -6,7 +6,7 @@ class PersyaratanVM {
   Future getPersyaratran() async {
     try {
       http.Response hasil = await http.get(
-          Uri.parse("${VariableAPK.url}jsonSyarat"),
+          Uri.parse("${VariableAPK.url2}jsonSyarat"),
           headers: {"Accept": "application/json"});
       if (hasil.statusCode == 200) {
         print("data category success");
@@ -14,7 +14,7 @@ class PersyaratanVM {
         final data = getPersyaratanFromJson(hasil.body);
         return data;
       } else {
-        print("${VariableAPK.url}jsonpersyaratan");
+        print("${VariableAPK.url2}jsonpersyaratan");
         print("error status " + hasil.statusCode.toString());
         return null;
       }

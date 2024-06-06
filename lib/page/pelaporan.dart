@@ -49,7 +49,8 @@ class _PelaporanScreenState extends State<PelaporanScreen> {
   late List<String> _judulfield = [];
 
   _caridata() async {
-    final response = await http.get(Uri.parse("${VariableAPK.url}jsonRealtime"),
+    final response = await http.get(
+        Uri.parse("${VariableAPK.url2}jsonRealtime"),
         headers: {"Accept": "application/json"});
     if (response.statusCode == 200) {
       final data = jsonDecode(response.body);

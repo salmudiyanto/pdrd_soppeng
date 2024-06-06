@@ -24,7 +24,7 @@ class _HasilPBBState extends State<HasilPBB> {
   late String nopbaru;
   Future _caridata() async {
     http.Response hasil = await http.get(
-        Uri.parse("${VariableAPK.url}jsonPBB/${widget.nop}"),
+        Uri.parse("${VariableAPK.url2}jsonPBB/${widget.nop}"),
         headers: {"Accept": "application/json"});
     if (hasil.statusCode == 200) {
       final data = getPbbFromJson(hasil.body);

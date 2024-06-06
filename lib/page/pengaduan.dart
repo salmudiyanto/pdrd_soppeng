@@ -30,12 +30,12 @@ class _PengaduanScreenState extends State<PengaduanScreen> {
 
   Future _kirimAduan() async {
     final response =
-        await http.post(Uri.parse("${VariableAPK.url}jsonAduan"), body: {
+        await http.post(Uri.parse("${VariableAPK.url2}jsonAduan"), body: {
       "email": _emailControl.text,
       "subjek": _subjekControl.text,
       "keluhan": _keluhanControl.text
     });
-    print("${VariableAPK.url}jsonAduan");
+    print("${VariableAPK.url2}jsonAduan");
     if (response.statusCode == 200) {
       final data = jsonDecode(response.body);
       if (data['status'] == true) {

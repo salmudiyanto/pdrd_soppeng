@@ -26,7 +26,7 @@ class HalamanUtama extends StatefulWidget {
 }
 
 class HalamanUtamaState extends State<HalamanUtama> {
-  String currentVersion = "3.0.0";
+  String currentVersion = "5.0.0";
   bool load = true, tampilDetail = true;
   String pesan = "";
   List dataBanner = [];
@@ -51,7 +51,7 @@ class HalamanUtamaState extends State<HalamanUtama> {
   Future<void> checkForUpdates() async {
     try {
       final response = await http.get(Uri.parse(
-          'http://pendapatansoppeng.online/pdrd_admin/public/versiapk'));
+          'https://pendapatansoppeng.online/pdrd_admin/public/versiapk'));
 
       if (response.statusCode == 200) {
         Map<String, dynamic> data = json.decode(response.body);
@@ -73,7 +73,7 @@ class HalamanUtamaState extends State<HalamanUtama> {
 
   Future _caridata() async {
     http.Response hasil = await http.get(
-        Uri.parse("${VariableAPK.url}jsonBanner"),
+        Uri.parse("${VariableAPK.url2}jsonBanner"),
         headers: {"Accept": "application/json"});
     if (hasil.statusCode == 200) {
       final data = getBannerFromJson(hasil.body);
@@ -85,7 +85,7 @@ class HalamanUtamaState extends State<HalamanUtama> {
           for (int i = 0; i < dataBanner.length; i++) {
             itemList.add(CarouselItem(
               image: NetworkImage(
-                  "${VariableAPK.url}filebanner/${dataBanner[i].namafile}"),
+                  "${VariableAPK.url2}filebanner/${dataBanner[i].namafile}"),
               onImageTap: (i) {},
             ));
           }
@@ -147,10 +147,10 @@ class HalamanUtamaState extends State<HalamanUtama> {
 
   @override
   void initState() {
+    checkForUpdates();
     _caridata();
     // TODO: implement initState
     super.initState();
-    checkForUpdates();
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitUp,
       DeviceOrientation.portraitDown,

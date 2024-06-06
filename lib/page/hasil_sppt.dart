@@ -34,7 +34,7 @@ class _HasilSPPTState extends State<HasilSPPT> {
       tempo = "";
   _caridata() async {
     final response = await http.get(
-        Uri.parse("${VariableAPK.url}jsonSPPT/${widget.nop}/${widget.tahun}"),
+        Uri.parse("${VariableAPK.url2}jsonSPPT/${widget.nop}/${widget.tahun}"),
         headers: {"Accept": "application/json"});
     if (response.statusCode == 200) {
       final data = jsonDecode(response.body);

@@ -34,7 +34,7 @@ class _GrafikScreenState extends State<GrafikScreen> {
   String pesan = "";
 
   _caridata() async {
-    final response = await http.get(Uri.parse("${VariableAPK.url}jsonGrafik"),
+    final response = await http.get(Uri.parse("${VariableAPK.url2}jsonGrafik"),
         headers: {"Accept": "application/json"});
     if (response.statusCode == 200) {
       final data = jsonDecode(response.body);
